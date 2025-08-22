@@ -1,0 +1,155 @@
+{
+  "name": "neruwake",
+  "displayName": "NeruWake - Time Tracker",
+  "description": "Comprehensive VSCode time tracker that monitors coding activity, wake-up time, and programming languages with GitHub profile integration",
+  "version": "0.1.0",
+  "publisher": "nerufuyo",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other",
+    "Analytics",
+    "Productivity"
+  ],
+  "keywords": [
+    "time tracker",
+    "productivity",
+    "github",
+    "statistics",
+    "coding activity"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "neruwake.startSession",
+        "title": "Start Tracking Session",
+        "category": "NeruWake"
+      },
+      {
+        "command": "neruwake.stopSession",
+        "title": "Stop Tracking Session",
+        "category": "NeruWake"
+      },
+      {
+        "command": "neruwake.openSettings",
+        "title": "Open Settings",
+        "category": "NeruWake"
+      },
+      {
+        "command": "neruwake.syncGitHub",
+        "title": "Sync to GitHub Profile",
+        "category": "NeruWake"
+      },
+      {
+        "command": "neruwake.showStats",
+        "title": "Show Daily Statistics",
+        "category": "NeruWake"
+      }
+    ],
+    "configuration": {
+      "title": "NeruWake",
+      "properties": {
+        "neruwake.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start tracking when VSCode opens"
+        },
+        "neruwake.githubIntegration.enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable GitHub profile integration"
+        },
+        "neruwake.githubIntegration.username": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub username for profile updates"
+        },
+        "neruwake.githubIntegration.updateTime": {
+          "type": "string",
+          "default": "23:59",
+          "description": "Daily update time (HH:MM format)"
+        },
+        "neruwake.theme": {
+          "type": "string",
+          "enum": [
+            "minimal",
+            "dark",
+            "gradient",
+            "professional",
+            "animated"
+          ],
+          "default": "minimal",
+          "description": "GitHub profile display theme"
+        },
+        "neruwake.timezone": {
+          "type": "string",
+          "default": "UTC",
+          "description": "User timezone for accurate time tracking"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "neruwake",
+          "title": "NeruWake",
+          "icon": "$(clock)"
+        }
+      ]
+    },
+    "views": {
+      "neruwake": [
+        {
+          "id": "neruwake.statistics",
+          "name": "Daily Statistics",
+          "when": "true"
+        },
+        {
+          "id": "neruwake.settings",
+          "name": "Settings",
+          "when": "true"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "build": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.4",
+    "@vscode/test-electron": "^2.2.0",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0",
+    "axios": "^1.6.0",
+    "uuid": "^9.0.0",
+    "dotenv": "^16.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nerufuyo/neruwake.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nerufuyo/neruwake/issues"
+  },
+  "homepage": "https://github.com/nerufuyo/neruwake#readme",
+  "license": "MIT"
+}
